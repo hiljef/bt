@@ -11,15 +11,15 @@ const pageTitle = "";
 const link = '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"';
 Astro.response.headers.set('Link', link);
 Astro.response.headers.set('Vary', 'Accept');
-const accept = (Astro.request.headers.get('accept') ?? '').split(',').map((item) => {
+const accept = (Astro.request.headers.get('accept') ?? '').split(',').map((item: string) => {
   const [type, ...parameters] = item.trim().split(';');
-  const parameter = parameters.find((part) => /^\s*q\s*=/i.test(part));
+  const parameter = parameters.find((part: string) => /^\s*q\s*=/i.test(part));
   const quality = parameter ? Number(parameter.split('=')[1]) : 1;
   return { type: type.toLowerCase(), quality: Number.isFinite(quality) && quality >= 0 && quality <= 1 ? quality : 0 };
 });
-const markdownQuality = accept.find((item) => item.type === 'text/markdown')?.quality ?? 0;
+const markdownQuality = accept.find((item: { type: string; quality: number }) => item.type === 'text/markdown')?.quality ?? 0;
 const htmlQuality = ['text/html', 'text/*', '*/*']
-  .map((type) => accept.find((item) => item.type === type)?.quality)
+  .map((type) => accept.find((item: { type: string; quality: number }) => item.type === type)?.quality)
   .find((quality) => quality !== undefined) ?? 0;
 const acceptedMarkdown = markdownQuality > 0 && markdownQuality >= htmlQuality;
 if (acceptedMarkdown) {
