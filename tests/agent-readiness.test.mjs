@@ -34,23 +34,24 @@ before(async () => {
 
 after(() => server?.kill());
 
-test('homepage flyer keeps its original proportions in optimized images', async () => {
-  const html = await (await fetch(base)).text();
-  const image = html.match(/<img\b[^>]*alt="Longwave #2 flyer"[^>]*>/)?.[0];
-  assert.ok(image, 'homepage flyer should be present');
-  const src = image.match(/\ssrc="([^"]+)"/)?.[1];
-  const srcset = image.match(/\ssrcset="([^"]+)"/)?.[1];
-  assert.ok(src);
-  assert.ok(srcset);
+test('flyer is served as a small static image with its original proportions', async () => {
   const original = await sharp('src/assets/longwave_20_12_26_flyer.jpg').metadata();
-  const urls = [src, ...srcset.split(',').map((entry) => entry.trim().split(/\s+/)[0])];
-  for (const url of new Set(urls)) {
-    const response = await fetch(new URL(url.replaceAll('&amp;', '&'), base));
+  for (const path of ['/', '/live/']) {
+    const html = await (await fetch(new URL(path, base))).text();
+    const image = html.match(/<img\b[^>]*alt="Longwave #2 flyer"[^>]*>/)?.[0];
+    assert.ok(image, `flyer should be present on ${path}`);
+    const src = image.match(/\ssrc="([^"]+)"/)?.[1];
+    assert.ok(src);
+    assert.match(src, /^\/_astro\//);
+    assert.doesNotMatch(image, /\ssrcset=/);
+    const response = await fetch(new URL(src, base));
     assert.equal(response.status, 200);
-    const optimized = await sharp(Buffer.from(await response.arrayBuffer())).metadata();
+    const data = Buffer.from(await response.arrayBuffer());
+    assert.ok(data.length < 250_000, 'flyer should be small enough for mobile');
+    const optimized = await sharp(data).metadata();
     assert.ok(
       Math.abs(optimized.height - optimized.width * original.height / original.width) <= 1,
-      `flyer aspect ratio should be preserved: ${url}`,
+      `flyer aspect ratio should be preserved on ${path}`,
     );
   }
 });

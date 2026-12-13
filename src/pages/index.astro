@@ -4,7 +4,7 @@ import { homeMarkdown } from '../site-info';
 
 import { Image } from 'astro:assets';
 import fl2 from '../assets/fake_lake_2.jpg';
-import lw2 from '../assets/longwave_20_12_26_flyer.jpg';
+import lw2 from '../assets/longwave_20_12_26_flyer_web.jpg';
 export const prerender = false;
 
 const pageTitle = "";
@@ -99,7 +99,7 @@ const structuredData = {
 		 <br><br>
      <b>l o n g w a v e #2</b>
      <br><br>
-     <Image src={lw2} alt="Longwave #2 flyer" layout='constrained' width={300} />
+     <img src={lw2.src} alt="Longwave #2 flyer" width="300" height={Math.round(300 * lw2.height / lw2.width)} />
      <br><br>
      a long form ambient event for the winter solstice<br>
      breath into the shortest day ~ tune into winter waves

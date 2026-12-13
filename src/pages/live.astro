@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import lw2 from '../assets/longwave_20_12_26_flyer.jpg';
+import lw2 from '../assets/longwave_20_12_26_flyer_web.jpg';
 import k19_2 from '../assets/K19_2.jpg';
 import ramor from '../assets/ramleh_3_dec.jpg';
 import ep1 from '../assets/ep_1.jpg';
@@ -269,14 +269,18 @@ const eventYears = [...new Set(events.map((event) => event.year))].sort((a, b) =
           {events.filter((event) => event.year === year).map((event, index) => (
             <article class="event">
               <div class="event-image">
-                <Image
-                  src={event.image}
-                  alt={event.imageAlt}
-                  width={event.image.width}
-                  height={event.image.height}
-                  layout="constrained"
-                  loading={year === eventYears[0] && index < 2 ? 'eager' : 'lazy'}
-                />
+                {event.image === lw2 ? (
+                  <img src={lw2.src} alt={event.imageAlt} width={lw2.width} height={lw2.height} loading="eager" />
+                ) : (
+                  <Image
+                    src={event.image}
+                    alt={event.imageAlt}
+                    width={event.image.width}
+                    height={event.image.height}
+                    layout="constrained"
+                    loading={year === eventYears[0] && index < 2 ? 'eager' : 'lazy'}
+                  />
+                )}
               </div>
               <div class="event-details">
                 <dl class="event-when">
