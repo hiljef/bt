@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import { runInNewContext } from 'node:vm';
+import sharp from 'sharp';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 
@@ -32,6 +33,27 @@ before(async () => {
 });
 
 after(() => server?.kill());
+
+test('homepage flyer keeps its original proportions in optimized images', async () => {
+  const html = await (await fetch(base)).text();
+  const image = html.match(/<img\b[^>]*alt="Longwave #2 flyer"[^>]*>/)?.[0];
+  assert.ok(image, 'homepage flyer should be present');
+  const src = image.match(/\ssrc="([^"]+)"/)?.[1];
+  const srcset = image.match(/\ssrcset="([^"]+)"/)?.[1];
+  assert.ok(src);
+  assert.ok(srcset);
+  const original = await sharp('src/assets/longwave_20_12_26_flyer.jpg').metadata();
+  const urls = [src, ...srcset.split(',').map((entry) => entry.trim().split(/\s+/)[0])];
+  for (const url of new Set(urls)) {
+    const response = await fetch(new URL(url.replaceAll('&amp;', '&'), base));
+    assert.equal(response.status, 200);
+    const optimized = await sharp(Buffer.from(await response.arrayBuffer())).metadata();
+    assert.ok(
+      Math.abs(optimized.height - optimized.width * original.height / original.width) <= 1,
+      `flyer aspect ratio should be preserved: ${url}`,
+    );
+  }
+});
 
 test('discovery files, sitemap pages and metadata are served', async () => {
   const robots = await (await fetch(`${base}/robots.txt`)).text();
