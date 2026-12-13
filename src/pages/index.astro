@@ -114,26 +114,26 @@ const structuredData = {
      <br><br>
      <i>featuring</i>
      <br><br>
-     <span style="color: #F527F5; font-size: 24px;"><b>Durand + Kerr</b><br></span>
+     <span class="performer-name" style="color: #F527F5;"><b>Durand + Kerr</b><br></span>
      Werner Durand - invented wind instruments, delays<br>
      Dylan Kerr - voice, resonating objects, delays
      <br><br>
      <a href="https://wernerdurand.bandcamp.com/" target="blank">wernerdurand.bandcamp.com</a><br>
      <a href="https://dylankerr.net/" target="blank">dylankerr.net</a>
      <br><br>
-     <span style="color: #45C9F7; font-size: 24px;"><b>μ ensemble</b><br></span>
+     <span class="performer-name" style="color: #45C9F7;"><b>μ ensemble</b><br></span>
      Alfred Brooks – sine waves, radio<br>
      Aisling Marnane – viola<br>
      Germán Gabriel García – trumpet, flugelhorn<br>
      Joseph Summers – bagpipes, hurdy gurdy, string instruments, whistles
      <br><br>
-     <span style="color: #27E302; font-size: 24px;"><b>Organza Ray</b><br></span>
+     <span class="performer-name" style="color: #27E302;"><b>Organza Ray</b><br></span>
      Hilary Jeffery - trombone, electronics<br>
      Eleni Poulou - synthesizer
      <br><br>
      <a href="https://rayanza.org" target="blank">rayanza.org</a>
      <br><br>
-     <span style="color: #2715ee; font-size: 24px;"><b>Blues for Zam</b></span><br>
+     <span class="performer-name" style="color: #2715ee;"><b>Blues for Zam</b></span><br>
      Alfred Brooks - sine waves, tape machine<br>
      Robin Hayward - microtonal tuba<br>
      Hilary Jeffery - trombone<br>
@@ -152,7 +152,7 @@ const structuredData = {
 		 "Fake Lake"
 		 </p>
 		 <a href="https://organzaray.bandcamp.com/album/fake-lake-ep" target="blank">
-		 <Image src={fl2} alt="Fake Lake by Organza Ray cover artwork" layout='constrained' width={300} height={300} />
+		 <Image src={fl2} alt="Fake Lake by Organza Ray cover artwork" layout='constrained' width={200} height={200} />
 		 </a>	 
 	 </div>
 	       
@@ -163,5 +163,9 @@ const structuredData = {
     color: inherit;
     font-size: inherit;
     margin: 1em 0;
+  }
+
+  .performer-name {
+    font-size: clamp(1.1rem, 5vw, 1.5rem);
   }
 </style>

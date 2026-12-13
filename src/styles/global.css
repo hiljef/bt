@@ -2,6 +2,7 @@ html {
   background-color: #3a327104;
   font-family: monospace, ui-monospace, SFMono-Regular, Menlo, Consolas;
   color-scheme: dark;
+  overflow-x: hidden;
 }
 
 h1 {
@@ -13,13 +14,16 @@ h1 {
 body {
   color: white;
   margin: 0 auto;
+  min-height: 100vh;
   width: 100%;
   max-width: 90rem;
   padding: clamp(0.5rem, 2vw, 1.5rem);
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .div1 {
+  min-width: 0;
   width: auto;
   height: auto;
   font-size: clamp(1rem, 5vw, 1rem);
@@ -116,9 +120,18 @@ body {
     font-size: clamp(1.1rem, 5vw, 1rem);
     font-family: monospace;
     color: rgba(7, 255, 19, 0.644);
-    white-space: pre; /* Preserve whitespace */
+    max-width: 100%;
+    white-space: pre;
     text-align: left;
     overflow-x: auto;
+}
+
+.textart pre {
+  margin: 0;
+  width: max-content;
+  max-width: 100%;
+  font: inherit;
+  line-height: 1.12;
 }
 
 .textart:hover {
@@ -142,6 +155,10 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.responsive-grid > * {
+  min-width: 0;
 }
 
 a {
@@ -219,7 +236,8 @@ a:focus-visible img {
 .nav-links a {
   display: inline-block;
   text-align: center;
-  padding: 0.15rem 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 0.5rem;
   text-decoration: none;
   font-size: 1rem;
   font-weight: bold;
@@ -237,11 +255,17 @@ nav {
   }
 
   body {
-    padding: 0.5rem;
+    padding: 0.35rem;
+  }
+
+  .div1 {
+    padding: clamp(0.5rem, 3vw, 0.75rem);
   }
 
   .hamburger {
     display: block;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .nav-links {
@@ -250,11 +274,14 @@ nav {
     flex-direction: column;
     align-items: stretch;
     margin: 0;
+    width: 100%;
   }
 
   .nav-links a {
     text-align: left;
-    padding: 0.4rem 0.75rem;
+    min-height: 44px;
+    padding: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   }
 
   .nav-links.expanded {
@@ -268,4 +295,35 @@ nav {
   footer {
     flex-wrap: wrap;
   }
-}  
+}
+
+@media screen and (max-width: 380px) {
+  body {
+    min-width: 0;
+  }
+
+  h1 {
+    font-size: 1.35rem;
+  }
+
+  .div1,
+  .div2,
+  .div3,
+  .div4,
+  .div5,
+  .div6,
+  .div7,
+  .live,
+  .email,
+  .social {
+    padding: 0.5rem;
+  }
+
+  .textart {
+    font-size: clamp(0.28rem, 2.3vw, 0.5rem);
+  }
+
+  .responsive-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
