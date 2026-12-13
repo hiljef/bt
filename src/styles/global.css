@@ -171,6 +171,8 @@ a:active {
 }
 
 img {
+  max-width: 100%;
+  height: auto;
   transition: transform 180ms ease;
 }
 
