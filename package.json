@@ -11,15 +11,19 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/node": "9.5.3",
-    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/node": "^10.0.1",
+    "@astrojs/sitemap": "^3.7.8",
     "@hono/node-server": "2.1.11",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "ascii.rest": "^0.4.0",
     "astro": "^5.15.9",
     "express-rate-limit": "8.7.5",
     "fast-uri": "^4.2.3",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.3"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "sharp@0.34.5": true
   }
 }

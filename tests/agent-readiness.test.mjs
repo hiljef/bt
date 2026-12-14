@@ -49,6 +49,11 @@ test('flyer is served as a small static image with its original proportions', as
     const data = Buffer.from(await response.arrayBuffer());
     assert.ok(data.length < 250_000, 'flyer should be small enough for mobile');
     const optimized = await sharp(data).metadata();
+    if (path === '/') {
+      assert.equal(optimized.format, 'webp');
+      assert.equal(optimized.width, 600);
+      assert.ok(data.length < 50_000, 'homepage flyer should avoid excessive image transfer');
+    }
     assert.ok(
       Math.abs(optimized.height - optimized.width * original.height / original.width) <= 1,
       `flyer aspect ratio should be preserved on ${path}`,
