@@ -3,8 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { homeMarkdown } from '../site-info';
 
 import { Image } from 'astro:assets';
+import bc from '../assets/bridge_call.jpg';
 import fl2 from '../assets/fake_lake_2.jpg';
-import lw2 from '../assets/longwave_20_12_26_flyer_600.webp';
 export const prerender = false;
 
 const pageTitle = "";
@@ -95,52 +95,25 @@ const structuredData = {
 
    <br>
 	 <div class="div3">
-		 <b>next event</b>
+		 <b>next events</b>
 		 <br><br>
-     <b>l o n g w a v e #2</b>
+     <span class="performer-name" style="color: #cb0aedf3;">Organza</span> <span class="performer-name" style="color: #27E302;">Ray</span>
      <br><br>
-     <img src={lw2.src} alt="Longwave #2 flyer" width="300" height={Math.round(300 * lw2.height / lw2.width)} />
+     <span class="performer-name" style="color: #33a7f0;">Bridge</span> <span class="performer-name" style="color: #f81b1b;">Call</span> <span class="performer-name" style="color: #ffffff;">in</span> <span class="performer-name" style="color: #7e54f0;">Belgium</span>
      <br><br>
-     a long form ambient event for the winter solstice<br>
-     breath into the shortest day ~ tune into winter waves
+     <span class="performer-name" style="color: #f88502;">January</span> <span class="performer-name" style="color: #ffffff;">+</span> <span class="performer-name" style="color: #02f802;">February</span> <span class="performer-name" style="color: #f802e0;">2027</span>
      <br><br>
-     <b>90 MIL</b><br>
-        Berlin
+     Hilary Jeffery - brass, electronics<br>
+     Eleni Poulou - synthesizer, voice<br>
+     + guests
      <br><br>
-     <a href="https://longwave.live/" target="blank">longwave.live</a><br>
-     <a href="https://auxxx.blogspot.com/2026/12/l-o-n-g-w-v-e-2.html" target="blank">auxxx.blogspot.com</a><br>
-     <a href="https://www.straysignals.net/" target="blank">straysignals.net</a><br>
-     <a href="https://www.90mil.berlin/" target="blank">90mil.berlin</a>
-     <br><br>
-     <i>featuring</i>
-     <br><br>
-     <span class="performer-name" style="color: #F527F5;"><b>Durand + Kerr</b><br></span>
-     Werner Durand - invented wind instruments, delays<br>
-     Dylan Kerr - voice, resonating objects, delays
-     <br><br>
-     <a href="https://wernerdurand.bandcamp.com/" target="blank">wernerdurand.bandcamp.com</a><br>
-     <a href="https://dylankerr.net/" target="blank">dylankerr.net</a>
-     <br><br>
-     <span class="performer-name" style="color: #45C9F7;"><b>μ ensemble</b><br></span>
-     Alfred Brooks – sine waves, radio<br>
-     Aisling Marnane – viola<br>
-     Germán Gabriel García – trumpet, flugelhorn<br>
-     Joseph Summers – bagpipes, hurdy gurdy, string instruments, whistles
-     <br><br>
-     <span class="performer-name" style="color: #27E302;"><b>Organza Ray</b><br></span>
-     Hilary Jeffery - trombone, electronics<br>
-     Eleni Poulou - synthesizer
+     <a href="https://soundinmotion.be/concerts/dropa-house-residency-organza-ray-hilary-jeffery-eleni-poulou/" target="blank">soundinmotion.be</a>
      <br><br>
      <a href="https://rayanza.org" target="blank">rayanza.org</a>
      <br><br>
-     <span class="performer-name" style="color: #2715ee;"><b>Blues for Zam</b></span><br>
-     Alfred Brooks - sine waves, tape machine<br>
-     Robin Hayward - microtonal tuba<br>
-     Hilary Jeffery - trombone<br>
-     Paul Schwingenschlögl - flugel horn
-     <br><br>
-     <a href="https://zincandcopper.org" target="blank">zincandcopper.org</a><br>
-     <a href="https://welltunedbrass.net" target="blank">welltunedbrass.net</a>
+     <a href="https://organzaray.bandcamp.com/album/bridge-call" target="blank">
+		 <Image src={bc} alt="Bridge Call by Organza Ray cover artwork" layout='constrained' width={200} height={200} /></a>
+     <br>
      </div>
      <br>
 	   <div class="div3">
