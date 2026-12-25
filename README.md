@@ -58,6 +58,10 @@ when adding a page, and keep `site` in `astro.config.mjs` set to the public URL.
 After building, run `node --test tests/agent-readiness.test.mjs` to check the
 production server and agent-facing endpoints locally.
 
+SVGO's selector dependencies are temporarily overridden to patched versions.
+Revisit the overrides when SVGO supports those versions directly, and run
+`node --test tests/svgo-compatibility.test.mjs` after changing them.
+
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
